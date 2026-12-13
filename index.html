@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>CREO – Create Your Own Style</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Bebas+Neue&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@800&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header><div class="w">
+<a href="#top"><img class="logo" src="assets/logo.png" alt="CREO – Create Your Own Style"></a>
+<nav id="nv"><a href="#katalog">Katalog Polos</a><a href="#studio">Studio Desain</a><a href="#cara">Cara Kerja</a><a href="#pesanan">Cek Pesanan</a></nav>
+<button class="cart" aria-label="Keranjang" onclick="location.hash='checkout'">🛒<b id="cc">0</b></button>
+<a class="btn" href="#studio">Buat Desain</a><button class="menu" id="mb" aria-label="Buka menu" aria-expanded="false">☰</button></div></header>
+
+<main id="top">
+<div class="hero"><div class="w">
+<div><h1>Create Your Own <span>Style.</span></h1>
+<p class="lead">Rancang kaos, hoodie, crewneck, dan tote bag sendiri. Tempel teks atau gambar, lihat hasilnya langsung, dan harga terhitung saat itu juga. Mulai dari 1 pcs.</p>
+<div class="row"><a class="btn" href="#studio">Mulai Desain</a><a class="btn o" href="#katalog">Lihat Katalog</a></div></div>
+<div class="stage"><svg id="hero" viewBox="0 0 320 380" role="img" aria-label="Simulasi kaos dengan desain yang berganti otomatis"></svg></div>
+</div></div>
+
+<div class="w"><div class="feat"><div><b>Mulai dari 1 pcs</b><span>Tanpa minimum order</span></div><div><b>Cetak DTF, Polyflex, Bordir</b><span>Warna tajam, tahan cuci</span></div><div><b>Cek resolusi otomatis</b><span>Cegah hasil cetak buram</span></div><div><b>Kirim ke seluruh Indonesia</b><span>JNE, J&amp;T, SiCepat</span></div></div></div>
+<section id="katalog"><div class="w"><h2>Katalog Produk Polos</h2>
+<p class="sub">Pilih media pakaian dulu. Klik produk untuk langsung membukanya di Studio Desain.</p>
+<div class="chips" id="fil"></div><div class="grid" id="cat"></div></div></section>
+
+<section id="studio" class="alt"><div class="w"><h2>CREO Design Studio</h2>
+<p class="sub">Tambah teks atau unggah gambar, lalu seret ke posisi yang kamu mau. Garis putus-putus oranye adalah area cetak.</p>
+<div class="studio">
+<div><div class="cv"><div id="cv"></div>
+<div class="tabs" id="tabs"></div></div></div>
+<div class="panel">
+<div class="box"><h3>1. Produk dan warna kain</h3><div class="row"><select id="prod" aria-label="Produk"></select></div><div class="sw" id="sw" style="margin-top:10px"></div></div>
+<div class="box"><h3>2. Tambah elemen pada sisi <span id="sn">Depan</span></h3>
+<div class="row"><input type="text" id="tx" placeholder="Ketik teks desain" maxlength="40" aria-label="Teks"><button class="btn" id="addT">Tambah teks</button></div>
+<div class="row" style="margin-top:10px"><select id="font" aria-label="Font"><option>Plus Jakarta Sans</option><option>Montserrat</option><option>Bebas Neue</option><option>Playfair Display</option><option>Pacifico</option><option>Permanent Marker</option><option>Georgia</option><option>Courier New</option><option>Impact</option></select>
+<input type="color" id="col" value="#0A0B2E" aria-label="Warna teks"><label class="btn o" style="padding:8px 18px;cursor:pointer;color:var(--ink)">Unggah PNG/SVG<input type="file" id="up" accept="image/png,image/svg+xml,image/jpeg" hidden></label></div>
+<div class="warn" id="wr"></div></div>
+<div class="box"><h3>3. Atur elemen terpilih</h3>
+<div class="row"><input type="text" id="et" placeholder="Pilih teks di kanvas untuk mengedit isinya" aria-label="Edit teks"><select id="ef" aria-label="Font teks terpilih"></select></div>
+<div class="row" style="margin-top:12px"><label>Warna teks <input type="color" id="ec" value="#0A0B2E"></label><div class="sw" id="qs" aria-label="Warna cepat"></div></div>
+<div class="row" style="margin-top:12px"><label>Ukuran <input type="range" id="sz" min="12" max="220" value="40"></label><label>Putar <input type="range" id="rt" min="-180" max="180" value="0"></label><label>Jarak huruf <input type="range" id="ls" min="-2" max="20" value="0"></label></div>
+<div class="row" style="margin-top:12px"><button class="chip" id="bd" title="Tebal"><b>B</b></button><button class="chip" id="itl" title="Miring"><i>I</i></button><button class="chip" id="ce">Tengah</button><button class="chip" id="fr">Ke depan</button><button class="chip" id="dp">Duplikat</button><button class="chip" id="fl">Balik gambar</button><button class="chip" id="del">Hapus</button></div>
+<div class="row" style="margin-top:12px"><button class="chip" id="un">Urungkan</button><button class="chip" id="re">Ulangi</button><button class="chip" id="clr">Kosongkan sisi</button></div>
+<p class="mut" style="margin:10px 0 0">Tips: klik elemen lalu tekan tombol panah untuk menggeser, Delete untuk menghapus.</p></div>
+<div class="box"><h3>4. Ukuran cetak dan metode</h3>
+<div class="row"><select id="area" aria-label="Ukuran cetak"><option value="S">Logo kecil (+Rp10.000)</option><option value="A4" selected>A4 (+Rp25.000)</option><option value="A3">A3 (+Rp40.000)</option></select>
+<select id="met" aria-label="Metode sablon"><option value="0">DTF</option><option value="8000">Polyflex (+Rp8.000)</option><option value="35000">Bordir (+Rp35.000)</option></select></div>
+<p class="mut" id="est" style="margin:10px 0 0"></p></div>
+<div class="box"><div class="total"><span>Harga per pcs</span><span id="pr">Rp0</span></div>
+<p class="mut" id="brk" style="margin:4px 0 12px"></p>
+<div class="row"><button class="btn" id="add">Tambah ke keranjang</button><button class="chip" id="save">Simpan draf</button><button class="chip" id="shr">Bagikan</button><button class="chip" id="dl">Unduh preview</button></div></div>
+</div></div></div></section>
+
+<section id="galeri"><div class="w"><h2>Galeri Inspirasi</h2>
+<p class="sub">Desain buatan komunitas CREO. Pakai sebagai template, lalu ubah sesukamu di studio.</p>
+<div class="grid" id="gal"></div></div></section>
+
+<section id="cara" class="alt"><div class="w"><h2>Cara Kerja</h2><p class="sub">Dari ide sampai paket sampai rumah.</p>
+<div class="steps"><div><h3>Pilih media</h3><p>Kaos, hoodie, crewneck, atau tote bag, lengkap dengan bahan dan warna.</p></div>
+<div><h3>Desain di studio</h3><p>Seret teks dan gambar, cek resolusi, dan lihat harga berubah langsung.</p></div>
+<div><h3>Checkout</h3><p>Isi ukuran, pilih sablon, kurir, dan bayar lewat transfer, e-wallet, atau QRIS.</p></div>
+<div><h3>Produksi dan kirim</h3><p>Pesanan dicetak 2 sampai 5 hari kerja, lalu dikirim dengan nomor resi.</p></div></div></div></section>
+
+<section id="checkout"><div class="w"><h2>Checkout dan Produksi</h2><p class="sub">Periksa ringkasan pesanan, isi ukuran, lalu selesaikan pembayaran.</p>
+<div class="co"><div class="box"><h3>Keranjang</h3><div id="ci"><p class="mut">Keranjang masih kosong. Buat desain pertamamu di studio.</p></div></div>
+<div class="box"><h3>Pengiriman dan pembayaran</h3><div class="form">
+<input type="text" id="nm" placeholder="Nama penerima" aria-label="Nama"><input type="text" id="ad" placeholder="Alamat lengkap" aria-label="Alamat">
+<select id="sc" aria-label="Ukuran"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+<p class="mut" style="margin:0">Panjang x lebar (cm): S 68x48, M 70x50, L 72x53, XL 75x56, XXL 78x59.</p>
+<select id="kr" aria-label="Kurir"><option value="18000">JNE Reguler – Rp18.000</option><option value="22000">J&amp;T Express – Rp22.000</option><option value="15000">SiCepat – Rp15.000</option></select>
+<select id="pay" aria-label="Pembayaran"><option>Transfer Bank (Midtrans)</option><option>QRIS</option><option>GoPay / OVO</option></select>
+<div class="row"><input type="text" id="pc" placeholder="Kode promo (coba CREO10)" aria-label="Kode promo"><button class="chip" id="pa">Pakai</button></div><div class="line"><span>Subtotal</span><b id="st">Rp0</b></div><div class="line"><span>Diskon promo</span><b id="dc">-Rp0</b></div><div class="line"><span>Ongkir</span><b id="ok">Rp0</b></div>
+<div class="total"><span>Total</span><span id="tt">Rp0</span></div>
+<button class="btn" id="pb">Bayar sekarang</button></div></div></div></div></section>
+
+<section id="pesanan" class="alt"><div class="w"><h2>Cek Pesanan</h2><p class="sub">Masukkan kode pesanan yang kamu terima setelah checkout.</p>
+<div class="row"><input type="text" id="oc" placeholder="Contoh: CREO-12345" style="max-width:320px" aria-label="Kode pesanan"><button class="btn" id="oq">Cek status</button></div>
+<div class="box" id="os" style="margin-top:16px;display:none"></div></div></section>
+</main>
+
+<section id="testi" class="alt"><div class="w"><h2>Kata Mereka</h2><p class="sub">Pelanggan yang sudah mencetak desainnya di CREO.</p>
+<div class="grid"><div class="card q"><p>Pesan 24 kaos angkatan dalam seminggu. Warna sablon DTF-nya sama persis dengan yang saya lihat di studio.</p><small>Fakultas Teknik · Bandung</small></div>
+<div class="card q"><p>Peringatan resolusinya menyelamatkan logo komunitas kami dari cetakan buram. Kami unggah ulang file SVG dan hasilnya tajam.</p><small>Komunitas Lari Pagi · Tangerang</small></div>
+<div class="card q"><p>Mulai dari satu hoodie untuk hadiah ulang tahun. Proses desainnya gampang, bahkan dari ponsel.</p><small>Dinda · Jakarta</small></div></div></div></section>
+<section id="faq"><div class="w"><h2>Pertanyaan Umum</h2><p class="sub">Hal yang sering ditanyakan sebelum memesan.</p>
+<details><summary>Berapa minimal pemesanan?</summary><p>Tidak ada minimum. Pesan 1 pcs pun bisa, dan diskon 10% berlaku mulai 12 pcs.</p></details>
+<details><summary>Format gambar apa yang terbaik?</summary><p>PNG transparan minimal 600px lebar, atau SVG. Gambar beresolusi rendah akan memunculkan peringatan di studio.</p></details>
+<details><summary>Apa bedanya DTF, Polyflex, dan Bordir?</summary><p>DTF cocok untuk desain penuh warna dan detail halus. Polyflex untuk teks atau logo satu warna. Bordir untuk tampilan timbul dan awet, biasanya untuk logo kecil.</p></details>
+<details><summary>Berapa lama produksinya?</summary><p>2 sampai 7 hari kerja tergantung metode sablon, belum termasuk waktu pengiriman.</p></details></div></section>
+<footer><div class="w"><div><b>CREO</b><br>Create Your Own Style. Print-on-demand dan custom apparel.</div>
+<div>Katalog · Studio · Galeri · Cek Pesanan</div><div>halo@creo.id<br>Senin–Sabtu, 09.00–17.00 WIB</div></div></footer>
+<a class="wa" href="https://wa.me/6281234567890" target="_blank" rel="noopener">Chat WhatsApp</a>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script></body></html>
